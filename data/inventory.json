@@ -1,0 +1,65 @@
+{
+    "products": {
+        "P101": {
+            "name": "Chicken",
+            "batches": [
+                {
+                    "id": "B101",
+                    "quantity": 10,
+                    "expiry": "15-12-2026"
+                },
+                {
+                    "id": "B102",
+                    "quantity": 20,
+                    "expiry": "20-12-2026"
+                },
+                {
+                    "id": "B103",
+                    "quantity": 0,
+                    "expiry": "10-12-2026"
+                },
+                {
+                    "id": "T101",
+                    "quantity": 0.0,
+                    "expiry": "14-12-2026"
+                },
+                {
+                    "id": "T201",
+                    "quantity": 15.0,
+                    "expiry": "14-12-2026"
+                }
+            ]
+        },
+        "P102": {
+            "name": "Potato",
+            "batches": [
+                {
+                    "id": "B201",
+                    "quantity": 30,
+                    "expiry": "25-12-2026"
+                }
+            ]
+        }
+    },
+    "transactions": [
+        {
+            "transaction_id": "T101",
+            "product_id": "P101",
+            "quantity": 10.0
+        },
+        {
+            "transaction_id": "T201",
+            "product_id": "P101",
+            "quantity": 5.0
+        }
+    ],
+    "disposal_log": [
+        {
+            "product_id": "P101",
+            "batch_id": "B103",
+            "quantity": 5,
+            "reason": "Expired",
+            "date": "14-12-2026"
+        }
+    ]
+}

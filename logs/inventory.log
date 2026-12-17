@@ -1,0 +1,9 @@
+2026-12-14 09:58:09,342 - WARNING - Invalid product ID: T101
+2026-12-14 09:58:59,003 - WARNING - Invoice and received quantity mismatch for P101
+2026-12-14 09:58:59,044 - WARNING - Expired stock disposed: B103
+2026-12-14 09:59:10,953 - INFO - Stock outgoing completed for P101
+2026-12-14 09:59:14,071 - INFO - Inventory report generated
+2026-12-14 10:01:54,036 - WARNING - Invalid or duplicate transaction ID
+2026-12-14 10:12:06,638 - WARNING - Invoice and received quantity mismatch for P101
+2026-12-14 10:12:20,160 - INFO - Stock outgoing completed for P101
+2026-12-14 10:12:23,030 - INFO - Inventory report generated

@@ -1,0 +1,22 @@
+========================================
+       QSR INVENTORY REPORT
+========================================
+
+Product: Chicken
+Opening Stock: 30.0
+Invoice Incoming: 10.0
+Actually Received: 20.0
+POS Outgoing: 10.0
+Actual Outgoing: 5.0
+Expired / Disposed: 0
+Expected Stock: 40.0
+Physical Stock: 10.0
+Difference: -30.0
+Remaining Usable Stock: 45.0
+
+POSSIBLE REASONS:
+- Stock shortage: 30.0
+- Invoice and received quantity mismatch
+- POS and actual outgoing mismatch
+
+STATUS: MISMATCH DETECTED
