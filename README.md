@@ -4,8 +4,7 @@
 
 The QSR Inventory Management System is a Python-based project developed to handle inventory operations in Quick Service Restaurants.
 
-The project includes the following features:
-
+### Features
 - Adding and managing incoming stock.
 - Validating batch IDs and expiry dates.
 - Checking and removing expired stock.
@@ -19,19 +18,19 @@ The project includes the following features:
 
 ### 1. Building the Docker Image
 
-First, navigate to the project folder:
+Navigate to the project folder:
 
 ```powershell
 cd QSR_inventory
 ```
 
-Build the Docker image using:
+Build the Docker image:
 
 ```powershell
 docker build -t qsr_inventory .
 ```
 
-To check whether the image was created:
+Verify the image:
 
 ```powershell
 docker images
@@ -39,67 +38,51 @@ docker images
 
 ### 2. Running the Docker Container
 
-Run the application inside a container:
+Run the application using:
 
 ```powershell
-docker run -it --name qsr-inventory-container qsr_inventory
+docker run -it --name qsr-inventory-container -e PYTHONUNBUFFERED=1 -v "${PWD}/data:/app/data" -v "${PWD}/logs:/app/logs" -v "${PWD}/reports:/app/reports" qsr_inventory:latest
 ```
 
-The application starts inside the container and allows the user to enter inventory details through the terminal.
+The application runs interactively and accepts inventory details through the terminal.
 
-### 3. Docker Volume Configuration
+### 3. Docker Volume Configuration (Bind Mounts)
 
-Create a named volume:
+Bind mounts connect local project folders with directories inside the Docker container.
 
-```powershell
-docker volume create qsr_vol
-```
+- Local `data` folder → `/app/data`
+- Local `logs` folder → `/app/logs`
+- Local `reports` folder → `/app/reports`
 
-Run the container with the volume attached:
+This allows inventory data, log files, and generated reports to remain available in the local project folders even after the container stops or is removed.
 
-```powershell
-docker run -it --name qsr-volume-container --mount source=qsr_vol,target=/app/data qsr_inventory
-```
-
-The volume is used to store inventory data separately from the container. This helps retain the data even when the container is deleted.
-
-To check the files stored in the volume:
+To inspect the mounted folders:
 
 ```powershell
-docker run --rm --mount source=qsr_vol,target=/app/data --entrypoint python qsr_inventory -c "import os; print(os.listdir('/app/data'))"
+docker inspect qsr-inventory-container-v2 --format '{{json .Mounts}}'
 ```
 
 ### 4. Environment Variables
 
-Environment variables can be passed while running a container.
+The `PYTHONUNBUFFERED` environment variable is configured to display Python output immediately without buffering.
 
-Development environment:
-
-```powershell
-docker run -it --name qsr-dev-container -e APP_ENV=development --mount source=qsr_vol,target=/app/data qsr_inventory
-```
-
-Production environment:
+Run the container with the environment variable:
 
 ```powershell
-docker run -it --name qsr-prod-container -e APP_ENV=production --mount source=qsr_vol,target=/app/data qsr_inventory
+docker run -it -e PYTHONUNBUFFERED=1 qsr_inventory:latest
 ```
 
-To check the environment variables:
+To verify the environment variable:
 
 ```powershell
-docker inspect qsr-dev-container --format "{{.Config.Env}}"
+docker inspect qsr-inventory-container-v2 --format '{{json .Config.Env}}'
 ```
 
-```powershell
-docker inspect qsr-prod-container --format "{{.Config.Env}}"
-```
-
-Here, `-e` is used to pass an environment variable to the container. The `APP_ENV` value is stored in the container configuration. The Python application would need to read this variable to use it internally.
+The `-e` option passes environment variables to the container.
 
 ## Testing and Verification
 
-The following commands were used to check the Docker setup:
+The following Docker commands were used during testing:
 
 **Check all containers:**
 
@@ -110,22 +93,28 @@ docker ps -a
 **Inspect container details:**
 
 ```powershell
-docker inspect qsr-volume-container
+docker inspect qsr-inventory-container-v2
 ```
 
-**List Docker volumes:**
+**List Docker images:**
 
 ```powershell
-docker volume ls
+docker images
 ```
 
-**Check volume contents:**
+**Inspect mounted folders:**
 
 ```powershell
-docker run --rm --mount source=qsr_vol,target=/app/data --entrypoint python qsr_inventory -c "import os; print(os.listdir('/app/data'))"
+docker inspect qsr-inventory-container-v2 --format '{{json .Mounts}}'
 ```
 
-These checks helped verify the container configuration, volume mounting, and data persistence.
+**Verify environment variables:**
+
+```powershell
+docker inspect qsr-inventory-container-v2 --format '{{json .Config.Env}}'
+```
+
+The application was tested successfully inside the Docker container using interactive terminal input.
 
 ## Prerequisites
 
@@ -146,8 +135,9 @@ These checks helped verify the container configuration, volume mounting, and dat
 During this implementation, I learned how to:
 
 - Create a Docker image using a Dockerfile.
-- Build and run containers.
-- Work with Docker volumes to retain application data.
+- Build and run Docker containers.
+- Configure bind mounts for persistent data storage.
 - Pass environment variables to containers.
-- Inspect containers and check their configurations.
-- Verify that application data remains available after container deletion.
+- Inspect container configurations.
+- Test an interactive Python application inside Docker.
+- Maintain project files outside the container using bind mounts.
