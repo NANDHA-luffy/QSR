@@ -10,7 +10,8 @@ from inventory import (
     calculate_expected,
     check_mismatch,
     check_transactions,
-    check_low_stock
+    check_low_stock,
+    record_stock_movement
 )
 
 from logger_setup import log_info, log_warning
@@ -33,18 +34,66 @@ def main():
     initialize_data()
     data = load_data()
 
+    data.setdefault("stock_movement_log", [])
+
     product = select_product(data)
 
     opening = sum(
         batch["quantity"] for batch in product.batches
     )
 
+    before_incoming = {
+        batch["id"]: batch["quantity"]
+        for batch in product.batches
+    }
+
     invoice_quantity, incoming = add_incoming_stock(product)
+
+    for batch in product.batches:
+
+        before = before_incoming.get(batch["id"], 0)
+        after = batch["quantity"]
+
+        if after > before:
+
+            movement = record_stock_movement(
+                product,
+                batch["id"],
+                "RECEIVED",
+                after - before,
+                before,
+                after
+            )
+
+            data["stock_movement_log"].append(movement)
+
+    before_disposal = {
+        batch["id"]: batch["quantity"]
+        for batch in product.batches
+    }
 
     expired = dispose_expired_stock(
         product,
         data["disposal_log"]
     )
+
+    for batch in product.batches:
+
+        before = before_disposal[batch["id"]]
+        after = batch["quantity"]
+
+        if after < before:
+
+            movement = record_stock_movement(
+                product,
+                batch["id"],
+                "DISPOSED",
+                before - after,
+                before,
+                after
+            )
+
+            data["stock_movement_log"].append(movement)
 
     pos_id = input("\nEnter POS Transaction ID: ").strip()
 
@@ -56,6 +105,7 @@ def main():
     if not pos_id or pos_id in existing_ids:
 
         log_warning("Invalid or duplicate transaction ID")
+        save_data(data)
         return
 
     pos_outgoing = get_number("POS Outgoing Quantity: ")
@@ -63,6 +113,11 @@ def main():
     actual_requested = get_number(
         "Actual Batch Outgoing Quantity: "
     )
+
+    before_allocation = {
+        batch["id"]: batch["quantity"]
+        for batch in product.batches
+    }
 
     actual_outgoing = allocate_fefo(
         product,
@@ -73,11 +128,30 @@ def main():
         actual_outgoing = 0
 
     else:
+
         data["transactions"].append({
             "transaction_id": pos_id,
             "product_id": product.product_id,
             "quantity": actual_outgoing
         })
+
+        for batch in product.batches:
+
+            before = before_allocation[batch["id"]]
+            after = batch["quantity"]
+
+            if after < before:
+
+                movement = record_stock_movement(
+                    product,
+                    batch["id"],
+                    "ALLOCATED",
+                    before - after,
+                    before,
+                    after
+                )
+
+                data["stock_movement_log"].append(movement)
 
     physical = get_number("\nEnter Physical Usable Stock: ")
 

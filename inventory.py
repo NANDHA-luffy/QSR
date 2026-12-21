@@ -289,3 +289,18 @@ def check_transactions(pos_ids, inventory_ids):
             missing.append(transaction_id)
 
     return duplicates, missing
+
+
+def record_stock_movement(product, batch_id, movement_type, quantity, before, after):
+
+    movement = {
+        "product_id": product.product_id,
+        "batch_id": batch_id,
+        "movement_type": movement_type,
+        "quantity": quantity,
+        "before_quantity": before,
+        "after_quantity": after,
+        "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    }
+
+    return movement
