@@ -2,15 +2,16 @@
     "products": {
         "P101": {
             "name": "Chicken",
+            "minimum_stock": 20,
             "batches": [
                 {
                     "id": "B101",
-                    "quantity": 10,
+                    "quantity": 0,
                     "expiry": "15-12-2026"
                 },
                 {
                     "id": "B102",
-                    "quantity": 20,
+                    "quantity": 0,
                     "expiry": "20-12-2026"
                 },
                 {
@@ -25,13 +26,14 @@
                 },
                 {
                     "id": "T201",
-                    "quantity": 15.0,
+                    "quantity": 0,
                     "expiry": "14-12-2026"
                 }
             ]
         },
         "P102": {
             "name": "Potato",
+            "minimum_stock": 15,
             "batches": [
                 {
                     "id": "B201",
@@ -51,6 +53,11 @@
             "transaction_id": "T201",
             "product_id": "P101",
             "quantity": 5.0
+        },
+        {
+            "transaction_id": "Test001",
+            "product_id": "P101",
+            "quantity": 0
         }
     ],
     "disposal_log": [
@@ -60,6 +67,27 @@
             "quantity": 5,
             "reason": "Expired",
             "date": "14-12-2026"
+        },
+        {
+            "product_id": "P101",
+            "batch_id": "B101",
+            "quantity": 10,
+            "reason": "Expired",
+            "date": "21-12-2026"
+        },
+        {
+            "product_id": "P101",
+            "batch_id": "B102",
+            "quantity": 20,
+            "reason": "Expired",
+            "date": "21-12-2026"
+        },
+        {
+            "product_id": "P101",
+            "batch_id": "T201",
+            "quantity": 15.0,
+            "reason": "Expired",
+            "date": "21-12-2026"
         }
     ]
 }

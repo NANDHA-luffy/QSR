@@ -15,6 +15,7 @@ def initialize_data():
             "products": {
                 "P101": {
                     "name": "Chicken",
+                    "minimum_stock": 20,
                     "batches": [
                         {
                             "id": "B101",
@@ -35,6 +36,7 @@ def initialize_data():
                 },
                 "P102": {
                     "name": "Potato",
+                    "minimum_stock": 15,
                     "batches": [
                         {
                             "id": "B201",
